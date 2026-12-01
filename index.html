@@ -1,228 +1,738 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>موقعي الشخصي</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0a0a1f;--panel:#15153a;--line:#2a2a5c;--text:#eef0ff;--mute:#9a9cc8;--a:#7c5cff;--b:#ff4d8d;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--text);font-family:'Cairo',Tahoma,sans-serif;line-height:1.7;overflow-x:hidden}
-#bg{position:fixed;inset:0;z-index:-2;width:100%;height:100%}
-.orb{position:fixed;z-index:-1;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none}
-.o1{width:420px;height:420px;background:var(--a);top:-100px;right:-100px}
-.o2{width:380px;height:380px;background:var(--b);bottom:-100px;left:-100px}
-#glow{position:fixed;z-index:-1;width:320px;height:320px;border-radius:50%;pointer-events:none;
-background:radial-gradient(circle,rgba(124,92,255,.22),transparent 65%);transform:translate(-50%,-50%)}
-#bar{position:fixed;top:0;right:0;height:3px;width:0;background:linear-gradient(90deg,var(--a),var(--b));z-index:10}
-main{max-width:1060px;margin:0 auto;padding:0 20px}
-section{padding:80px 0 20px}
-h2{font-size:1.9rem;font-weight:800;margin-bottom:6px}
-.sub{color:var(--mute);margin-bottom:28px}
-/* hero */
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:60px}
-.hero h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;line-height:1.15;margin-bottom:14px}
-.hero h1 span{display:inline-block;opacity:0;transform:translateY(40px) rotate(4deg);animation:in .8s cubic-bezier(.2,.8,.2,1) forwards}
-@keyframes in{to{opacity:1;transform:none}}
-.hero p{max-width:520px;color:var(--mute);font-size:1.15rem;opacity:0;animation:in 1s .9s forwards}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;opacity:0;animation:in 1s 1.2s forwards}
-.btn{display:inline-block;padding:12px 26px;border-radius:999px;font-weight:600;color:#fff;text-decoration:none;
-background:linear-gradient(120deg,var(--a),var(--b));transition:transform .25s,box-shadow .25s}
-.btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(255,77,141,.35)}
-.btn.ghost{background:transparent;border:1px solid var(--line)}
-.btn.ghost:hover{border-color:var(--a);box-shadow:0 10px 30px rgba(124,92,255,.3)}
-/* reveal */
-.rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s}
-.rv.on{opacity:1;transform:none}
-/* stats */
-.grid{display:grid;gap:16px}
-.stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;transition:border-color .3s,transform .15s;transform-style:preserve-3d}
-.card:hover{border-color:var(--c,var(--a))}
-.stat{padding:20px;text-decoration:none;color:inherit;display:block}
-.dot{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:800;background:var(--c);color:#fff;margin-bottom:12px}
-.num{font-size:2rem;font-weight:800;line-height:1.1}
-.lbl{color:var(--mute);font-size:.9rem}
-.total{margin-top:18px;color:var(--mute)}
-.total b{color:var(--text);font-size:1.3rem}
-/* videos */
-.vids{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
-.vid{cursor:pointer;overflow:hidden;position:relative}
-.thumb{aspect-ratio:16/9;display:grid;place-items:center;font-size:2.6rem;color:#fff;
-background:linear-gradient(135deg,var(--g1),var(--g2));position:relative}
-.thumb::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;font-size:2.4rem;background:rgba(10,10,31,.45);opacity:0;transition:opacity .3s}
-.vid:hover .thumb::after{opacity:1}
-.vbody{padding:16px}
-.vbody h3{font-size:1.05rem;font-weight:600}
-.date{color:var(--mute);font-size:.85rem}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.chip{font-size:.78rem;padding:3px 10px;border-radius:999px;border:1px solid var(--c);color:var(--text);text-decoration:none;transition:background .2s}
-.chip:hover{background:var(--c)}
-.new{position:absolute;top:10px;right:10px;z-index:2;background:var(--b);padding:2px 12px;border-radius:999px;font-size:.8rem;font-weight:600;animation:pulse 1.8s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,77,141,0)}0%{box-shadow:0 0 0 0 rgba(255,77,141,.6)}}
-/* games */
-.games{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
-.game{display:block;padding:22px;text-decoration:none;color:inherit}
-.game h3{font-size:1.2rem;font-weight:800}
-.game p{color:var(--mute);margin:6px 0 14px}
-.game .go{color:var(--b);font-weight:600}
-footer{padding:70px 0 40px;text-align:center;color:var(--mute)}
-:focus-visible{outline:2px solid var(--b);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 span,.hero p,.cta,.rv{opacity:1;transform:none}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أيوب مكاوي - Ayoub Makkawi</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Cairo:wght@400;600;700;800&family=Space+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #0f0f1a;
+      --neon-cyan: #00f0ff;
+      --neon-green: #00ff41;
+      --neon-purple: #8b00ff;
+      --neon-pink: #ff0080;
+      --text-primary: #e0e0e0;
+      --text-dim: #6b6b80;
+      --card-bg: rgba(15, 15, 30, 0.85);
+      --card-border: rgba(0, 240, 255, 0.15);
+      --glow-cyan: 0 0 20px rgba(0, 240, 255, 0.3), 0 0 40px rgba(0, 240, 255, 0.1);
+      --glow-green: 0 0 20px rgba(0, 255, 65, 0.3), 0 0 40px rgba(0, 255, 65, 0.1);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Cairo', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Matrix rain canvas */
+    #matrix-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      z-index: 0;
+      opacity: 0.15;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* NAVIGATION */
+    .nav-bar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 12px;
+      margin: 0 auto 15px;
+      max-width: 700px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      background: rgba(10, 10, 15, 0.92);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      backdrop-filter: blur(12px);
+    }
+    .nav-bar a {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.9em;
+      color: var(--text-dim);
+      text-decoration: none;
+      padding: 8px 20px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-bar a:hover, .nav-bar a.active {
+      color: var(--neon-cyan);
+      border-color: rgba(0, 240, 255, 0.25);
+      background: rgba(0, 240, 255, 0.05);
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.05);
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 30px 20px 40px;
+      position: relative;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 10%;
+      width: 80%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+      box-shadow: var(--glow-cyan);
+    }
+    .avatar {
+      width: 150px; height: 150px;
+      border-radius: 50%;
+      border: 3px solid var(--neon-cyan);
+      box-shadow: var(--glow-cyan);
+      margin: 15px auto 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(0,240,255,0.1), rgba(139,0,255,0.1));
+      position: relative;
+      overflow: hidden;
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 25%;
+      border-radius: 50%;
+    }
+    .hero h1 {
+      font-family: 'Cairo', sans-serif;
+      font-size: 2.4em;
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 0 30px rgba(0,240,255,0.3);
+      margin-bottom: 4px;
+    }
+    .hero .subtitle {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.9em;
+      color: var(--neon-cyan);
+      opacity: 0.8;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+    }
+    .hero .tagline {
+      font-size: 1.1em;
+      color: var(--text-dim);
+      line-height: 1.8;
+    }
+    .hero .tagline span { color: var(--neon-green); }
+
+    /* STATS BAR */
+    .stats-bar {
+      display: flex;
+      justify-content: center;
+      gap: 35px;
+      padding: 25px 20px;
+      margin: 10px auto 30px;
+      max-width: 720px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+      flex-wrap: wrap;
+    }
+    .stats-bar::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+      animation: scan-line 3s linear infinite;
+    }
+    @keyframes scan-line { 0% { left: -100%; } 100% { left: 100%; } }
+    .stat-item { text-align: center; position: relative; }
+    .stat-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: -18px; top: 10%;
+      height: 80%; width: 1px;
+      background: rgba(0,240,255,0.15);
+    }
+    .stat-number {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.6em;
+      font-weight: 700;
+      color: var(--neon-cyan);
+      text-shadow: 0 0 20px rgba(0,240,255,0.3);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.8em;
+      color: var(--text-dim);
+      letter-spacing: 1px;
+    }
+    .stat-number.loading { color: transparent; }
+    .stat-number.loading::after {
+      content: '••••';
+      color: var(--text-dim);
+      letter-spacing: 2px;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+    /* SECTION HEADERS */
+    .section-header {
+      text-align: center;
+      margin: 50px 0 25px;
+      position: relative;
+    }
+    .section-header h2 {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.4em;
+      font-weight: 800;
+      color: #fff;
+      display: inline-block;
+      padding: 0 20px;
+      background: var(--bg-primary);
+      position: relative;
+      z-index: 1;
+    }
+    .section-header .accent-line {
+      position: absolute;
+      top: 50%; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--neon-purple), transparent);
+      opacity: 0.3;
+    }
+    .section-header h2 .icon { color: var(--neon-purple); margin-left: 10px; }
+
+    /* LINKS GRID */
+    .links-grid { display: grid; gap: 16px; }
+    .link-card {
+      display: flex;
+      align-items: center;
+      padding: 18px 24px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .link-card::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 3px; height: 100%;
+      background: var(--neon-cyan);
+      box-shadow: 0 0 15px var(--neon-cyan);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .link-card:hover {
+      border-color: rgba(0, 240, 255, 0.4);
+      transform: translateX(-5px);
+      box-shadow: 0 0 30px rgba(0, 240, 255, 0.08);
+    }
+    .link-card:hover::before { opacity: 1; }
+    .link-card .icon-wrap {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-left: 16px;
+      flex-shrink: 0;
+    }
+    .link-card .info { flex: 1; min-width: 0; }
+    .link-card .info .title {
+      font-weight: 700;
+      font-size: 1.05em;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .link-card .info .title .badge {
+      font-size: 0.7em;
+      padding: 1px 8px;
+      border-radius: 4px;
+      border: 1px solid;
+    }
+    .link-card .info .desc { font-size: 0.85em; color: var(--text-dim); line-height: 1.5; }
+    .link-card .arrow {
+      color: var(--neon-cyan);
+      font-size: 18px;
+      opacity: 0;
+      transform: translateX(10px);
+      transition: all 0.3s;
+      margin-right: 10px;
+    }
+    .link-card:hover .arrow { opacity: 1; transform: translateX(0); }
+
+    /* Platform colors */
+    .card-youtube .icon-wrap { background: rgba(255,0,0,0.15); color: #ff0000; }
+    .card-youtube:hover { border-color: rgba(255,0,0,0.3); }
+    .card-youtube::before { background: #ff0000; box-shadow: 0 0 15px #ff0000; }
+    .card-instagram .icon-wrap { background: rgba(255,0,128,0.15); color: #ff0080; }
+    .card-instagram:hover { border-color: rgba(255,0,128,0.3); }
+    .card-instagram::before { background: #ff0080; box-shadow: 0 0 15px #ff0080; }
+    .card-tiktok .icon-wrap { background: rgba(255,0,80,0.15); color: #ff0050; }
+    .card-tiktok:hover { border-color: rgba(255,0,80,0.3); }
+    .card-tiktok::before { background: #ff0050; box-shadow: 0 0 15px #ff0050; }
+    .card-twitter .icon-wrap { background: rgba(0,150,255,0.15); color: #0096ff; }
+    .card-twitter:hover { border-color: rgba(0,150,255,0.3); }
+    .card-twitter::before { background: #0096ff; box-shadow: 0 0 15px #0096ff; }
+    .card-itchio .icon-wrap { background: rgba(255,90,0,0.15); color: #ff5a00; }
+    .card-itchio:hover { border-color: rgba(255,90,0,0.3); }
+    .card-itchio::before { background: #ff5a00; box-shadow: 0 0 15px #ff5a00; }
+    .card-discord .icon-wrap { background: rgba(88,101,242,0.15); color: #5865f2; }
+    .card-discord:hover { border-color: rgba(88,101,242,0.3); }
+    .card-discord::before { background: #5865f2; box-shadow: 0 0 15px #5865f2; }
+    .card-contact .icon-wrap { background: rgba(0,255,65,0.15); color: var(--neon-green); }
+    .card-contact:hover { border-color: rgba(0,255,65,0.3); }
+    .card-contact::before { background: var(--neon-green); box-shadow: 0 0 15px var(--neon-green); }
+
+    /* YOUTUBE VIDEOS */
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .video-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: block;
+    }
+    .video-card:hover {
+      border-color: rgba(255,0,0,0.4);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 40px rgba(255,0,0,0.1);
+    }
+    .video-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: var(--bg-secondary);
+      overflow: hidden;
+    }
+    .video-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+    .video-card:hover .video-thumb img { transform: scale(1.05); }
+    .video-thumb .play-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .video-card:hover .play-overlay { opacity: 1; }
+    .video-thumb .play-overlay i { font-size: 40px; color: #fff; text-shadow: 0 0 30px rgba(255,0,0,0.6); }
+    .video-card .video-info { padding: 12px 14px; }
+    .video-card .video-title {
+      font-size: 0.9em;
+      font-weight: 700;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 6px;
+      color: #eee;
+    }
+    .video-card .video-stats { font-size: 0.75em; color: var(--text-dim); font-family: 'Space Mono', monospace; }
+    .video-thumb .loading-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--bg-secondary), #1a1a2e);
+      color: var(--text-dim); font-size: 14px;
+    }
+
+    /* STATUS BAR */
+    .status-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 25px 0 10px;
+      padding: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      font-size: 0.85em;
+      color: var(--text-dim);
+    }
+    .status-bar .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .status-bar .dot.online { background: var(--neon-green); box-shadow: 0 0 10px var(--neon-green); animation: blink 1.5s infinite; }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    /* FOOTER */
+    footer { text-align: center; padding: 30px 20px; position: relative; }
+    footer::before {
+      content: ''; position: absolute; top: 0; left: 20%; width: 60%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--neon-purple), transparent);
+    }
+    footer p { color: var(--text-dim); font-size: 0.85em; }
+    footer .version { color: var(--neon-green); font-family: 'Orbitron', monospace; }
+
+    /* Glitch effect */
+    .glitch { position: relative; }
+    .glitch::before, .glitch::after {
+      content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0;
+    }
+    .glitch:hover::before { color: var(--neon-cyan); animation: glitch-top 0.3s ease; clip-path: inset(0 0 60% 0); }
+    .glitch:hover::after { color: var(--neon-purple); animation: glitch-bottom 0.3s ease; clip-path: inset(60% 0 0 0); }
+    @keyframes glitch-top { 0% { transform: translate(0); opacity: 0; } 50% { transform: translate(-2px, -2px); opacity: 0.8; } 100% { transform: translate(0); opacity: 0; } }
+    @keyframes glitch-bottom { 0% { transform: translate(0); opacity: 0; } 50% { transform: translate(2px, 2px); opacity: 0.8; } 100% { transform: translate(0); opacity: 0; } }
+
+    @media (max-width: 768px) {
+      .container { padding: 12px; }
+      .hero h1 { font-size: 1.8em; }
+      .avatar { width: 120px; height: 120px; }
+      .stats-bar { gap: 20px; padding: 18px 15px; }
+      .stat-item:not(:last-child)::after { display: none; }
+      .videos-grid { grid-template-columns: 1fr; }
+      .link-card { padding: 14px 18px; }
+    }
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .videos-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .yt-api-status { text-align: center; padding: 10px; margin-top: 8px; font-size: 0.8em; color: var(--text-dim); }
+  </style>
 </head>
 <body>
-<canvas id="bg"></canvas>
-<div class="orb o1" id="o1"></div><div class="orb o2" id="o2"></div><div id="glow"></div><div id="bar"></div>
 
-<main>
-  <header class="hero">
-    <h1 id="title"></h1>
-    <p id="bio"></p>
-    <div class="cta">
-      <a class="btn" id="itchBtn" target="_blank" rel="noopener">العب ألعابي على itch.io</a>
-      <a class="btn ghost" href="#videos">آخر الفيديوهات</a>
-      <a class="btn ghost" href="#contact">للإعلانات</a>
+<canvas id="matrix-canvas"></canvas>
+
+<div class="container">
+
+  <!-- NAVIGATION -->
+  <nav class="nav-bar">
+    <a href="#videos"><i class="fas fa-video"></i> فيديوهات</a>
+    <a href="#social"><i class="fas fa-globe"></i> سوشل ميديا</a>
+    <a href="#gaming"><i class="fas fa-gamepad"></i> ألعاب</a>
+    <a href="dino.html"><i class="fas fa-dragon"></i> لعبة الديناصور</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="avatar">
+      <img src="profile.jpg" onerror="this.src='https://ui-avatars.com/api/?name=Ayoub+Makkawi&background=0f0f1a&color=00f0ff&size=200'" alt="أيوب مكاوي">
     </div>
-  </header>
-
-  <section id="stats">
-    <div class="rv"><h2>حساباتي ومتابعيني</h2><p class="sub">اضغط على أي منصة لتفتح حسابي هناك</p></div>
-    <div class="grid stats" id="statsGrid"></div>
-    <p class="total rv">مجموع المتابعين: <b id="total">0</b></p>
+    <h1><span class="glitch" data-text="أيوب مكاوي">أيوب مكاوي</span></h1>
+    <div class="subtitle">Ayoub Makkawi</div>
+    <p class="tagline"><span>17</span> سنة • صانع محتوى جديد • <span>تصاميم & ألعاب</span></p>
   </section>
 
-  <section id="videos">
-    <div class="rv"><h2>آخر الفيديوهات</h2><p class="sub">كل فيديو جديد أنزله بيظهر هون مع المنصات اللي انرفع عليها</p></div>
-    <div class="grid vids" id="vidGrid"></div>
-  </section>
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-number loading" id="subscriber-count"></span>
+      <span class="stat-label"><i class="fas fa-users"></i> مشترك يوتيوب</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number loading" id="view-count"></span>
+      <span class="stat-label"><i class="fas fa-eye"></i> مشاهدة</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number loading" id="video-count"></span>
+      <span class="stat-label"><i class="fas fa-video"></i> فيديو</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number loading" id="discord-count"></span>
+      <span class="stat-label"><i class="fab fa-discord"></i> عضو ديسكورد</span>
+    </div>
+  </div>
 
-  <section id="games">
-    <div class="rv"><h2>ألعابي</h2><p class="sub">ألعاب من صنعي على itch.io</p></div>
-    <div class="grid games" id="gameGrid"></div>
-  </section>
+  <!-- YOUTUBE VIDEOS -->
+  <div id="videos" class="section-header">
+    <div class="accent-line"></div>
+    <h2><span class="icon">▶</span> أحدث الفيديوهات</h2>
+  </div>
+  <div class="videos-grid" id="videos-container">
+    <div class="video-card"><div class="video-thumb"><div class="loading-placeholder"><i class="fas fa-spinner fa-spin"></i>  جاري التحميل...</div></div></div>
+    <div class="video-card"><div class="video-thumb"><div class="loading-placeholder"><i class="fas fa-spinner fa-spin"></i>  جاري التحميل...</div></div></div>
+    <div class="video-card"><div class="video-thumb"><div class="loading-placeholder"><i class="fas fa-spinner fa-spin"></i>  جاري التحميل...</div></div></div>
+  </div>
+  <div class="yt-api-status"><span id="api-status-text"><i class="fas fa-spinner fa-spin"></i> جاري الاتصال بـ YouTube...</span></div>
 
-  <section id="contact">
-    <div class="rv"><h2>للإعلانات والتعاون</h2><p class="sub">لو بدك تعلن أو نشتغل مع بعض، راسلني على الإيميل</p>
-    <a class="btn" href="mailto:ayoubmakkawi.business@gmail.com">ayoubmakkawi.business@gmail.com</a></div>
-  </section>
+  <!-- SOCIAL LINKS -->
+  <div id="social" class="section-header">
+    <div class="accent-line"></div>
+    <h2><span class="icon">🌐</span> السوشل ميديا</h2>
+  </div>
+  <div class="links-grid">
+    <a href="https://www.youtube.com/@ayoub_makkawi" target="_blank" rel="noopener" class="link-card card-youtube">
+      <div class="icon-wrap"><i class="fab fa-youtube"></i></div>
+      <div class="info">
+        <div class="title">يوتيوب <span class="badge" style="border-color:#ff0000;color:#ff0000">قناة</span></div>
+        <div class="desc">قناتي على اليوتيوب - مقاطع تصاميم، ألعاب، وفيديوهات متنوعة. اشترك ليصلك الجديد!</div>
+      </div>
+      <div class="arrow"><i class="fas fa-arrow-left"></i></div>
+    </a>
 
-  <footer>© <span id="yr"></span> <span id="fname"></span></footer>
-</main>
+    <a href="https://www.instagram.com/ayoub_makkawi/" target="_blank" rel="noopener" class="link-card card-instagram">
+      <div class="icon-wrap"><i class="fab fa-instagram"></i></div>
+      <div class="info">
+        <div class="title">انستقرام <span class="badge" style="border-color:#ff0080;color:#ff0080">حساب</span></div>
+        <div class="desc">حسابي على انستقرام - صور يومية، خلفيات المحتوى، ولمحات من حياتي اليومية</div>
+      </div>
+      <div class="arrow"><i class="fas fa-arrow-left"></i></div>
+    </a>
+
+    <a href="https://www.tiktok.com/@ayoub_makkawi" target="_blank" rel="noopener" class="link-card card-tiktok">
+      <div class="icon-wrap"><i class="fab fa-tiktok"></i></div>
+      <div class="info">
+        <div class="title">تيك توك <span class="badge" style="border-color:#ff0050;color:#ff0050">حساب</span></div>
+        <div class="desc">حسابي على تيك توك - مقاطع قصيرة، تحديات، ومحتوى سريع وممتع</div>
+      </div>
+      <div class="arrow"><i class="fas fa-arrow-left"></i></div>
+    </a>
+
+    <a href="https://x.com/AyoubMakka27166" target="_blank" rel="noopener" class="link-card card-twitter">
+      <div class="icon-wrap"><i class="fab fa-x-twitter"></i></div>
+      <div class="info">
+        <div class="title">X (تويتر) <span class="badge" style="border-color:#0096ff;color:#0096ff">حساب</span></div>
+        <div class="desc">حسابي على X - تغريدات، أخبار، وتفاعل سريع مع المتابعين</div>
+      </div>
+      <div class="arrow"><i class="fas fa-arrow-left"></i></div>
+    </a>
+  </div>
+
+  <!-- GAMING & COMMUNITY -->
+  <div id="gaming" class="section-header">
+    <div class="accent-line"></div>
+    <h2><span class="icon">🎮</span> ألعاب & مجتمع</h2>
+  </div>
+  <div class="links-grid" id="games-links">
+    <a href="https://ayoubmakkawi.itch.io/" target="_blank" rel="noopener" class="link-card card-itchio">
+      <div class="icon-wrap"><i class="fab fa-itch-io"></i></div>
+      <div class="info">
+        <div class="title">Itch.io <span class="badge" style="border-color:#ff5a00;color:#ff5a00">ألعابي</span></div>
+        <div class="desc">موقع ألعابي المصغرة - جرب ألعابي اللي صنعتها بنفسي، كلها مجانية!</div>
+      </div>
+      <div class="arrow"><i class="fas fa-arrow-left"></i></div>
+    </a>
+
+    <a href="https://discord.gg/UQPMt5p7D" target="_blank" rel="noopener" class="link-card card-discord">
+      <div class="icon-wrap"><i class="fab fa-discord"></i></div>
+      <div class="info">
+        <div class="title">ديسكورد <span class="badge" style="border-color:#5865f2;color:#5865f2">سيرفر</span></div>
+        <div class="desc">سيرفر الديسكورد - تعال نتواصل، نلعب، ونتفاعل! الكل مرحب به</div>
+      </div>
+      <div class="arrow"><i class="fas fa-arrow-left"></i></div>
+    </a>
+
+    <a href="mailto:ayoubmakkawi.business@gmail.com" class="link-card card-contact">
+      <div class="icon-wrap"><i class="fas fa-envelope"></i></div>
+      <div class="info">
+        <div class="title">تقديم طلب <span class="badge" style="border-color:var(--neon-green);color:var(--neon-green)">تعاون</span></div>
+        <div class="desc">لتقديم طلب تعاون، إعلان، مساعدة، أو أي استفسار - راسلني على الإيميل</div>
+      </div>
+      <div class="arrow"><i class="fas fa-arrow-left"></i></div>
+    </a>
+  </div>
+
+  <!-- STATUS BAR -->
+  <div class="status-bar">
+    <span class="dot online"></span>
+    <span>حالة الموقع: <strong style="color:var(--neon-green)">نشط على GitHub</strong></span>
+    <span style="opacity:0.5">|</span>
+    <i class="fas fa-sync-alt" style="font-size:0.8em;opacity:0.5"></i>
+    <span>يتم التحديث تلقائياً</span>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>
+      <span class="version">v2.0</span>  // 
+      <i class="fas fa-crown" style="color:var(--neon-cyan);font-size:0.8em"></i>
+      أيوب مكاوي © 2026  // 
+      <span class="version">صنع بـ</span> <i class="fas fa-heart" style="color:var(--neon-pink);font-size:0.8em"></i>
+    </p>
+  </footer>
+
+</div>
 
 <script>
-/* ============ عدّل هذا الجزء فقط ============ */
-const SITE = {
-  name: "أيوب مكاوي",
-  bio: "صانع محتوى ومطوّر ألعاب من الأردن. بنزّل فيديوهات وألعاب جديدة باستمرار.",
-  itch: "https://ayoubmakkawi.itch.io/",
-  email: "ayoubmakkawi.business@gmail.com"
+const CONFIG = {
+  YT_API_KEY: 'AIzaSyDjnMDbZaxMxKTh0VwuEcs8wu5mtolzm64',
+  CHANNEL_ID: 'UCgLzs2AllSxws5xK4WARJPQ',
+  DISCORD_INVITE: 'UQPMt5p7D'
 };
 
-/* followers: عدد المتابعين (حدّثه يدوياً أو من ملف stats.json، شوف الأسفل) */
-const PLATFORMS = [
-  {id:"youtube",   name:"يوتيوب",    ic:"YT", color:"#ff3b3b", url:"https://www.youtube.com/@ayoub_makkawi",   followers:0},
-  {id:"tiktok",    name:"تيك توك",   ic:"TT", color:"#25f4ee", url:"https://www.tiktok.com/@ayoub_makkawi",    followers:0},
-  {id:"instagram", name:"إنستغرام",  ic:"IG", color:"#ff4d8d", url:"https://www.instagram.com/ayoub_makkawi/",  followers:0},
-  {id:"discord",  name:"ديسكورد",    ic:"DC", color:"#8c9bff", url:"https://discord.gg/wa82qhaBW",   followers:0},
-  {id:"x",         name:"إكس",       ic:"X",  color:"#cfd2ff", url:"https://x.com/AyoubMakka27166",          followers:0},
-  {id:"itch",      name:"itch.io",   ic:"it", color:"#fa5c5c", url:"https://ayoubmakkawi.itch.io/",        followers:0}
-];
+// MATRIX RAIN
+function initMatrix() {
+  const c = document.getElementById('matrix-canvas');
+  const ctx = c.getContext('2d');
+  c.width = window.innerWidth;
+  c.height = window.innerHeight;
+  const chars = 'アイウエオカキクケコサシスセソ0123456789ABCDEF<>/[]{}';
+  const fontSize = 14;
+  let columns = Math.floor(c.width / fontSize);
+  let drops = Array(columns).fill(1);
 
-/* كل فيديو: links = رابطه على كل منصة. main = المنصة اللي يفتح عليها عند الضغط على الكرت */
-const VIDEOS = [
-  {title:"عنوان أحدث فيديو", date:"2026-11-28", main:"youtube",
-   links:{youtube:"https://www.youtube.com/@ayoub_makkawi", tiktok:"https://www.tiktok.com/@ayoub_makkawi", instagram:"https://www.instagram.com/ayoub_makkawi/", x:"https://x.com/AyoubMakka27166"}},
-  {title:"فيديو ثاني", date:"2026-11-20", main:"youtube",
-   links:{youtube:"https://www.youtube.com/@ayoub_makkawi", tiktok:"https://www.tiktok.com/@ayoub_makkawi"}},
-  {title:"فيديو ثالث", date:"2026-11-10", main:"tiktok",
-   links:{tiktok:"https://www.tiktok.com/@ayoub_makkawi", instagram:"https://www.instagram.com/ayoub_makkawi/"}}
-];
+  setInterval(() => {
+    ctx.fillStyle = 'rgba(10, 10, 15, 0.05)';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.font = fontSize + 'px monospace';
+    for (let i = 0; i < drops.length; i++) {
+      const char = chars[Math.floor(Math.random() * chars.length)];
+      ctx.fillStyle = Math.random() > 0.98 ? '#00ff41' : '#00f0ff';
+      ctx.globalAlpha = 0.35;
+      ctx.fillText(char, i * fontSize, drops[i] * fontSize);
+      ctx.globalAlpha = 1;
+      if (drops[i] * fontSize > c.height && Math.random() > 0.975) drops[i] = 0;
+      drops[i]++;
+    }
+  }, 50);
 
-const GAMES = [
-  {title:"ألعابي على itch.io", desc:"كل ألعابي بمكان واحد. جرّبها وقيّمها وشاركها مع أصحابك.", url:"https://ayoubmakkawi.itch.io/"},
-  
-];
-
-/* اختياري: لو عندك سيرفر/ملفات JSON على استضافتك، حط مساراتها هون وبتتحدّث الأرقام والفيديوهات تلقائياً
-   stats.json  => {"youtube":12500,"tiktok":31000,...}
-   videos.json => نفس شكل مصفوفة VIDEOS */
-const STATS_URL = "";   // مثال: "stats.json"
-const VIDEOS_URL = "";  // مثال: "videos.json"
-/* ============================================ */
-
-const $ = s => document.querySelector(s);
-const fmt = n => n>=1e6 ? (n/1e6).toFixed(1)+"M" : n>=1e4 ? (n/1e3).toFixed(1)+"K" : n.toLocaleString("en");
-const byId = Object.fromEntries(PLATFORMS.map(p=>[p.id,p]));
-let tilt = el => {
-  el.addEventListener("mousemove",e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-    el.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`});
-  el.addEventListener("mouseleave",()=>el.style.transform="");
-};
-const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target);if(e.target.dataset.count)countUp(e.target)}}),{threshold:.15});
-function countUp(el){const t=+el.dataset.count,s=performance.now();(function f(n){const k=Math.min((n-s)/1400,1),v=Math.round(t*(1-Math.pow(1-k,3)));el.textContent=fmt(v);if(k<1)requestAnimationFrame(f)})(s)}
-
-function build(){
-  $("#bio").textContent=SITE.bio; $("#itchBtn").href=SITE.itch; $("#fname").textContent=SITE.name; $("#yr").textContent=new Date().getFullYear();
-  document.title=SITE.name;
-  $("#title").innerHTML=SITE.name.split(" ").map((w,i)=>`<span style="animation-delay:${i*.15}s">${w}</span>`).join(" ");
-  // stats
-  $("#statsGrid").innerHTML=PLATFORMS.map(p=>`<a class="card stat rv" style="--c:${p.color}" href="${p.url}" target="_blank" rel="noopener">
-    <div class="dot">${p.ic}</div><div class="num" data-count="${p.followers}">0</div><div class="lbl">${p.name}</div></a>`).join("");
-  $("#total").dataset.count=PLATFORMS.reduce((a,p)=>a+p.followers,0); $("#total").textContent="0";
-  // videos
-  const vs=[...VIDEOS].sort((a,b)=>new Date(b.date)-new Date(a.date)), hue=i=>[["#7c5cff","#ff4d8d"],["#ff4d8d","#ff9a4d"],["#4d8dff","#7c5cff"]][i%3];
-  $("#vidGrid").innerHTML=vs.map((v,i)=>{const [g1,g2]=hue(i),d=new Date(v.date).toLocaleDateString("ar",{day:"numeric",month:"long",year:"numeric"});
-    return `<article class="card vid rv" tabindex="0" role="link" data-url="${v.links[v.main]||Object.values(v.links)[0]}" style="--g1:${g1};--g2:${g2}">
-    ${i===0?'<span class="new">جديد</span>':''}<div class="thumb">${v.thumb?`<img src="${v.thumb}" alt="" style="width:100%;height:100%;object-fit:cover">`:"🎬"}</div>
-    <div class="vbody"><h3>${v.title}</h3><div class="date">${d}</div>
-    <div class="chips">${Object.entries(v.links).map(([k,u])=>byId[k]?`<a class="chip" style="--c:${byId[k].color}" href="${u}" target="_blank" rel="noopener">${byId[k].name}</a>`:"").join("")}</div></div></article>`}).join("");
-  document.querySelectorAll(".vid").forEach(c=>{
-    const go=()=>window.open(c.dataset.url,"_blank","noopener");
-    c.addEventListener("click",e=>{if(!e.target.closest(".chip"))go()});
-    c.addEventListener("keydown",e=>{if(e.key==="Enter")go()});
+  window.addEventListener('resize', () => {
+    c.width = window.innerWidth;
+    c.height = window.innerHeight;
+    columns = Math.floor(c.width / fontSize);
+    drops = Array(columns).fill(1);
   });
-  // games
-  $("#gameGrid").innerHTML=GAMES.map(g=>`<a class="card game rv" style="--c:var(--b)" href="${g.url}" target="_blank" rel="noopener"><h3>${g.title}</h3><p>${g.desc}</p><span class="go">العب الآن على itch.io ←</span></a>`).join("");
-  document.querySelectorAll(".card").forEach(tilt);
-  document.querySelectorAll(".rv,[data-count]").forEach(el=>io.observe(el));
 }
 
-async function load(){
-  try{ if(STATS_URL){const s=await (await fetch(STATS_URL)).json();PLATFORMS.forEach(p=>{if(s[p.id]!=null)p.followers=s[p.id]})} }catch(e){}
-  try{ if(VIDEOS_URL){const v=await (await fetch(VIDEOS_URL)).json();if(Array.isArray(v))VIDEOS.splice(0,VIDEOS.length,...v)} }catch(e){}
-  build();
-}
-load();
-
-/* ===== الخلفية: جسيمات تتفاعل مع الماوس والتمرير ===== */
-const cv=$("#bg"),cx=cv.getContext("2d");let W,H,P=[],mx=-999,my=-999,sy=0,vy=0,last=0;
-function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;P=Array.from({length:Math.min(110,Math.floor(W*H/14000))},()=>({x:Math.random()*W,y:Math.random()*H,z:Math.random()*.8+.2,r:Math.random()*1.8+.6,h:Math.random()}))}
-addEventListener("resize",size);size();
-addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY;const g=$("#glow");g.style.left=mx+"px";g.style.top=my+"px"});
-addEventListener("scroll",()=>{const m=document.documentElement.scrollHeight-innerHeight,y=scrollY;vy=y-sy;sy=y;
-  $("#bar").style.width=(y/m*100)+"%";
-  $("#o1").style.transform=`translate(${-y*.15}px,${y*.35}px) scale(${1+y/4000})`;
-  $("#o2").style.transform=`translate(${y*.2}px,${-y*.3}px)`;
-  document.body.style.setProperty("--a",`hsl(${255+y/m*50},100%,68%)`);},{passive:true});
-const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
-(function draw(t){
-  cx.clearRect(0,0,W,H);vy*=.9;
-  for(const p of P){
-    if(!still){p.y-=p.z*.25+vy*p.z*.6;p.x+=Math.sin(t/2000+p.h*6)*.15;}
-    const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);
-    if(d<140){p.x+=dx/d*(140-d)*.04;p.y+=dy/d*(140-d)*.04}
-    if(p.y<-10)p.y=H+10;if(p.y>H+10)p.y=-10;if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;
-    cx.beginPath();cx.arc(p.x,p.y,p.r*p.z+(d<140?1.5:0),0,7);
-    cx.fillStyle=`hsla(${p.h>.5?255:335},100%,75%,${.25+p.z*.5})`;cx.fill();
+// FETCH DISCORD MEMBERS
+async function fetchDiscordStats() {
+  try {
+    const res = await fetch(`https://discord.com/api/v10/invites/${CONFIG.DISCORD_INVITE}?with_counts=true`);
+    const data = await res.json();
+    const el = document.getElementById('discord-count');
+    el.textContent = formatNumber(data.approximate_member_count || 0);
+    el.classList.remove('loading');
+  } catch (e) {
+    document.getElementById('discord-count').textContent = '—';
+    document.getElementById('discord-count').classList.remove('loading');
   }
-  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);
-    if(d<110){cx.strokeStyle=`rgba(124,92,255,${(1-d/110)*.22})`;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
-  requestAnimationFrame(draw);
-})(0);
+}
+
+// FETCH YOUTUBE STATS & VIDEOS
+async function fetchYouTubeStats() {
+  const statusEl = document.getElementById('api-status-text');
+  try {
+    const statsRes = await fetch(`https://www.googleapis.com/youtube/v3/channels?part=statistics,contentDetails&id=${CONFIG.CHANNEL_ID}&key=${CONFIG.YT_API_KEY}`);
+    const statsData = await statsRes.json();
+    if (!statsData.items?.length) throw new Error('تعذر جلب بيانات القناة');
+
+    const item = statsData.items[0];
+    const stats = item.statistics;
+    const uploadsId = item.contentDetails.relatedPlaylists.uploads;
+
+    ['subscriber-count', 'view-count', 'video-count'].forEach((id, idx) => {
+      const vals = [stats.subscriberCount, stats.viewCount, stats.videoCount];
+      const el = document.getElementById(id);
+      el.textContent = formatNumber(parseInt(vals[idx] || 0));
+      el.classList.remove('loading');
+    });
+
+    // Fetch latest 6 videos using uploads playlist (saves API quota!)
+    const plRes = await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=6&playlistId=${uploadsId}&key=${CONFIG.YT_API_KEY}`);
+    const plData = await plRes.json();
+
+    if (plData.items?.length) {
+      const videoIds = plData.items.map(v => v.snippet.resourceId.videoId).join(',');
+      const vStatsRes = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=statistics,snippet&id=${videoIds}&key=${CONFIG.YT_API_KEY}`);
+      const vStatsData = await vStatsRes.json();
+      renderVideos(vStatsData.items || []);
+    }
+
+    statusEl.innerHTML = '<i class="fas fa-check-circle" style="color:var(--neon-green)"></i> متصل ومحدّث تلقائياً من YouTube';
+  } catch (err) {
+    statusEl.innerHTML = `<i class="fas fa-exclamation-triangle" style="color:#ff0040"></i> ${err.message}`;
+  }
+}
+
+function renderVideos(videos) {
+  const container = document.getElementById('videos-container');
+  container.innerHTML = videos.map(video => {
+    const vid = video.id;
+    const snippet = video.snippet;
+    const views = parseInt(video.statistics?.viewCount || 0);
+    const thumb = snippet.thumbnails.maxres?.url || snippet.thumbnails.high?.url || snippet.thumbnails.medium?.url;
+    const title = escapeHtml(snippet.title);
+    const published = new Date(snippet.publishedAt).toLocaleDateString('ar-JO', { year: 'numeric', month: 'short', day: 'numeric' });
+
+    return `
+      <a href="https://youtube.com/watch?v=${vid}" target="_blank" rel="noopener" class="video-card">
+        <div class="video-thumb">
+          <img src="${thumb}" alt="${title}" loading="lazy">
+          <div class="play-overlay"><i class="fab fa-youtube"></i></div>
+        </div>
+        <div class="video-info">
+          <div class="video-title">${title}</div>
+          <div class="video-stats">
+            <i class="fas fa-eye"></i> ${formatNumber(views)}  
+            <i class="fas fa-calendar"></i> ${published}
+          </div>
+        </div>
+      </a>`;
+  }).join('');
+}
+
+function formatNumber(num) {
+  if (!num) return '0';
+  if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
+  if (num >= 1000) return (num / 1000).toFixed(num >= 10000 ? 0 : 1) + 'K';
+  return num.toString();
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initMatrix();
+  fetchYouTubeStats();
+  fetchDiscordStats();
+});
 </script>
+
 </body>
 </html>
