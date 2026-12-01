@@ -428,7 +428,9 @@
     <div class="accent-line"></div>
     <h2><span class="icon">🕹️</span> ألعابي على itch.io</h2>
   </div>
-  <div class="games-grid" id="itch-games-container"></div>
+  <div class="games-grid" id="itch-games-container">
+    <div class="media-card game-item"><div class="media-thumb"><div class="loading-placeholder"><i class="fas fa-spinner fa-spin"></i>  جاري التحميل...</div></div></div>
+  </div>
 
   <!-- SOCIAL LINKS -->
   <div id="social" class="section-header">
@@ -530,24 +532,42 @@ const CONFIG = {
   BIRTH_DAY: 7
 };
 
-// ألعابك المنشورة حالياً على itch.io (لإضافة لعبة جديدة مستقبلاً انسخ نفس الشكل وأضفه هنا)
+// ألعابك المسموح بعرضها فقط (الباقي المخفي لن يظهر)
 const MY_GAMES = [
   {
+    slug: "jumprun",
     title: "Jump&Run",
     genre: "Action",
     url: "https://ayoubmakkawi.itch.io/jumprun",
-    thumb: "https://img.itch.zone/aW1nLzE4ODU5NjE0LnBuZw==/315x250%23c/2y8X0Z.png",
+    thumb: "",
     windows: true,
     android: true
   }
 ];
 
-function renderItchGames() {
+async function renderItchGames() {
   const container = document.getElementById('itch-games-container');
+
+  // جلب رابط الصورة الأصلي مباشرة من itch.io لنفس اللعبة
+  try {
+    const itchRss = encodeURIComponent(`https://itch.io/games/newest/by-ayoubmakkawi.xml`);
+    const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${itchRss}`);
+    const data = await res.json();
+    if (data.status === 'ok' && data.items?.length) {
+      MY_GAMES.forEach(game => {
+        const found = data.items.find(item => item.link.includes(game.slug));
+        if (found) {
+          const imgMatch = found.description?.match(/<img[^>]+src="([^">]+)"/);
+          game.thumb = found.thumbnail || (imgMatch ? imgMatch[1] : game.thumb);
+        }
+      });
+    }
+  } catch (e) {}
+
   container.innerHTML = MY_GAMES.map(g => `
     <a href="${g.url}" target="_blank" rel="noopener" class="media-card game-item">
       <div class="media-thumb">
-        <img src="${g.thumb}" alt="${escapeHtml(g.title)}" loading="lazy">
+        ${g.thumb ? `<img src="${g.thumb}" alt="${escapeHtml(g.title)}" loading="lazy">` : `<div class="loading-placeholder"><i class="fab fa-itch-io" style="font-size:40px;color:#ff5a00;"></i></div>`}
         <span class="game-badge-corner"><i class="fab fa-itch-io"></i> ${g.genre}</span>
         <div class="play-overlay"><i class="fas fa-gamepad" style="color:#ff5a00;"></i></div>
       </div>
