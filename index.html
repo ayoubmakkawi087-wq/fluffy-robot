@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>أيوب مكاوي - Ayoub Makkawi</title>
-  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="icon" type="image/png" href="profile.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Cairo:wght@400;600;700;800&family=Space+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -22,7 +22,6 @@
       --card-bg: rgba(15, 15, 30, 0.85);
       --card-border: rgba(0, 240, 255, 0.15);
       --glow-cyan: 0 0 20px rgba(0, 240, 255, 0.3), 0 0 40px rgba(0, 240, 255, 0.1);
-      --glow-green: 0 0 20px rgba(0, 255, 65, 0.3), 0 0 40px rgba(0, 255, 65, 0.1);
     }
     html { scroll-behavior: smooth; }
     body {
@@ -43,8 +42,6 @@
       pointer-events: none;
       z-index: 0;
     }
-
-    /* Matrix rain canvas */
     #matrix-canvas {
       position: fixed;
       top: 0; left: 0;
@@ -53,7 +50,6 @@
       opacity: 0.15;
       pointer-events: none;
     }
-
     .container {
       position: relative;
       z-index: 1;
@@ -61,8 +57,6 @@
       margin: 0 auto;
       padding: 20px;
     }
-
-    /* NAVIGATION */
     .nav-bar {
       display: flex;
       justify-content: center;
@@ -97,10 +91,7 @@
       color: var(--neon-cyan);
       border-color: rgba(0, 240, 255, 0.25);
       background: rgba(0, 240, 255, 0.05);
-      box-shadow: 0 0 20px rgba(0, 240, 255, 0.05);
     }
-
-    /* HERO */
     .hero {
       text-align: center;
       padding: 30px 20px 40px;
@@ -120,22 +111,16 @@
       border: 3px solid var(--neon-cyan);
       box-shadow: var(--glow-cyan);
       margin: 15px auto 30px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, rgba(0,240,255,0.1), rgba(139,0,255,0.1));
-      position: relative;
       overflow: hidden;
+      background: #121225;
     }
     .avatar img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: 50% 25%;
-      border-radius: 50%;
     }
     .hero h1 {
-      font-family: 'Cairo', sans-serif;
       font-size: 2.4em;
       font-weight: 800;
       color: #fff;
@@ -150,14 +135,9 @@
       letter-spacing: 3px;
       margin-bottom: 10px;
     }
-    .hero .tagline {
-      font-size: 1.1em;
-      color: var(--text-dim);
-      line-height: 1.8;
-    }
-    .hero .tagline span { color: var(--neon-green); }
+    .hero .tagline { font-size: 1.1em; color: var(--text-dim); line-height: 1.8; }
+    .hero .tagline span { color: var(--neon-green); font-weight: 700; }
 
-    /* STATS BAR */
     .stats-bar {
       display: flex;
       justify-content: center;
@@ -198,28 +178,17 @@
       text-shadow: 0 0 20px rgba(0,240,255,0.3);
       display: block;
     }
-    .stat-label {
-      font-size: 0.8em;
-      color: var(--text-dim);
-      letter-spacing: 1px;
-    }
+    .stat-label { font-size: 0.8em; color: var(--text-dim); }
     .stat-number.loading { color: transparent; }
     .stat-number.loading::after {
       content: '••••';
       color: var(--text-dim);
-      letter-spacing: 2px;
       animation: pulse 1.5s infinite;
     }
     @keyframes pulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
 
-    /* SECTION HEADERS */
-    .section-header {
-      text-align: center;
-      margin: 50px 0 25px;
-      position: relative;
-    }
+    .section-header { text-align: center; margin: 50px 0 25px; position: relative; }
     .section-header h2 {
-      font-family: 'Cairo', sans-serif;
       font-size: 1.4em;
       font-weight: 800;
       color: #fff;
@@ -238,7 +207,6 @@
     }
     .section-header h2 .icon { color: var(--neon-purple); margin-left: 10px; }
 
-    /* LINKS GRID */
     .links-grid { display: grid; gap: 16px; }
     .link-card {
       display: flex;
@@ -249,7 +217,7 @@
       border-radius: 14px;
       text-decoration: none;
       color: var(--text-primary);
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: all 0.3s;
       position: relative;
       overflow: hidden;
     }
@@ -259,82 +227,33 @@
       top: 0; right: 0;
       width: 3px; height: 100%;
       background: var(--neon-cyan);
-      box-shadow: 0 0 15px var(--neon-cyan);
       opacity: 0;
       transition: opacity 0.3s;
     }
-    .link-card:hover {
-      border-color: rgba(0, 240, 255, 0.4);
-      transform: translateX(-5px);
-      box-shadow: 0 0 30px rgba(0, 240, 255, 0.08);
-    }
+    .link-card:hover { border-color: rgba(0, 240, 255, 0.4); transform: translateX(-5px); }
     .link-card:hover::before { opacity: 1; }
     .link-card .icon-wrap {
       width: 48px; height: 48px;
       border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      margin-left: 16px;
-      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; margin-left: 16px; flex-shrink: 0;
     }
     .link-card .info { flex: 1; min-width: 0; }
-    .link-card .info .title {
-      font-weight: 700;
-      font-size: 1.05em;
-      margin-bottom: 2px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .link-card .info .title .badge {
-      font-size: 0.7em;
-      padding: 1px 8px;
-      border-radius: 4px;
-      border: 1px solid;
-    }
+    .link-card .info .title { font-weight: 700; font-size: 1.05em; margin-bottom: 2px; display: flex; align-items: center; gap: 8px; }
+    .link-card .info .title .badge { font-size: 0.7em; padding: 1px 8px; border-radius: 4px; border: 1px solid; }
     .link-card .info .desc { font-size: 0.85em; color: var(--text-dim); line-height: 1.5; }
-    .link-card .arrow {
-      color: var(--neon-cyan);
-      font-size: 18px;
-      opacity: 0;
-      transform: translateX(10px);
-      transition: all 0.3s;
-      margin-right: 10px;
-    }
-    .link-card:hover .arrow { opacity: 1; transform: translateX(0); }
+    .link-card .arrow { color: var(--neon-cyan); font-size: 18px; opacity: 0; transition: 0.3s; margin-right: 10px; }
+    .link-card:hover .arrow { opacity: 1; }
 
-    /* Platform colors */
     .card-youtube .icon-wrap { background: rgba(255,0,0,0.15); color: #ff0000; }
-    .card-youtube:hover { border-color: rgba(255,0,0,0.3); }
-    .card-youtube::before { background: #ff0000; box-shadow: 0 0 15px #ff0000; }
     .card-instagram .icon-wrap { background: rgba(255,0,128,0.15); color: #ff0080; }
-    .card-instagram:hover { border-color: rgba(255,0,128,0.3); }
-    .card-instagram::before { background: #ff0080; box-shadow: 0 0 15px #ff0080; }
     .card-tiktok .icon-wrap { background: rgba(255,0,80,0.15); color: #ff0050; }
-    .card-tiktok:hover { border-color: rgba(255,0,80,0.3); }
-    .card-tiktok::before { background: #ff0050; box-shadow: 0 0 15px #ff0050; }
     .card-twitter .icon-wrap { background: rgba(0,150,255,0.15); color: #0096ff; }
-    .card-twitter:hover { border-color: rgba(0,150,255,0.3); }
-    .card-twitter::before { background: #0096ff; box-shadow: 0 0 15px #0096ff; }
     .card-itchio .icon-wrap { background: rgba(255,90,0,0.15); color: #ff5a00; }
-    .card-itchio:hover { border-color: rgba(255,90,0,0.3); }
-    .card-itchio::before { background: #ff5a00; box-shadow: 0 0 15px #ff5a00; }
     .card-discord .icon-wrap { background: rgba(88,101,242,0.15); color: #5865f2; }
-    .card-discord:hover { border-color: rgba(88,101,242,0.3); }
-    .card-discord::before { background: #5865f2; box-shadow: 0 0 15px #5865f2; }
     .card-contact .icon-wrap { background: rgba(0,255,65,0.15); color: var(--neon-green); }
-    .card-contact:hover { border-color: rgba(0,255,65,0.3); }
-    .card-contact::before { background: var(--neon-green); box-shadow: 0 0 15px var(--neon-green); }
 
-    /* YOUTUBE VIDEOS */
-    .videos-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
+    .videos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .video-card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
@@ -344,102 +263,43 @@
       text-decoration: none;
       display: block;
     }
-    .video-card:hover {
-      border-color: rgba(255,0,0,0.4);
-      transform: translateY(-4px);
-      box-shadow: 0 10px 40px rgba(255,0,0,0.1);
-    }
-    .video-thumb {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16/9;
-      background: var(--bg-secondary);
-      overflow: hidden;
-    }
+    .video-card:hover { border-color: rgba(255,0,0,0.4); transform: translateY(-4px); }
+    .video-thumb { position: relative; width: 100%; aspect-ratio: 16/9; background: var(--bg-secondary); overflow: hidden; }
     .video-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
     .video-card:hover .video-thumb img { transform: scale(1.05); }
     .video-thumb .play-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(0,0,0,0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      transition: opacity 0.3s;
+      position: absolute; inset: 0; background: rgba(0,0,0,0.35);
+      display: flex; align-items: center; justify-content: center; opacity: 0; transition: 0.3s;
     }
     .video-card:hover .play-overlay { opacity: 1; }
-    .video-thumb .play-overlay i { font-size: 40px; color: #fff; text-shadow: 0 0 30px rgba(255,0,0,0.6); }
+    .video-thumb .play-overlay i { font-size: 40px; color: #fff; }
     .video-card .video-info { padding: 12px 14px; }
     .video-card .video-title {
-      font-size: 0.9em;
-      font-weight: 700;
-      line-height: 1.5;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      margin-bottom: 6px;
-      color: #eee;
+      font-size: 0.9em; font-weight: 700; line-height: 1.5;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      margin-bottom: 6px; color: #eee;
     }
     .video-card .video-stats { font-size: 0.75em; color: var(--text-dim); font-family: 'Space Mono', monospace; }
     .video-thumb .loading-placeholder {
-      width: 100%; height: 100%;
-      display: flex; align-items: center; justify-content: center;
-      background: linear-gradient(135deg, var(--bg-secondary), #1a1a2e);
+      width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
       color: var(--text-dim); font-size: 14px;
     }
 
-    /* STATUS BAR */
     .status-bar {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      margin: 25px 0 10px;
-      padding: 12px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
-      font-size: 0.85em;
-      color: var(--text-dim);
+      display: flex; justify-content: center; align-items: center; gap: 10px;
+      margin: 25px 0 10px; padding: 12px; background: var(--card-bg);
+      border: 1px solid var(--card-border); border-radius: 10px; font-size: 0.85em; color: var(--text-dim);
     }
-    .status-bar .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-    .status-bar .dot.online { background: var(--neon-green); box-shadow: 0 0 10px var(--neon-green); animation: blink 1.5s infinite; }
-    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-
-    /* FOOTER */
-    footer { text-align: center; padding: 30px 20px; position: relative; }
-    footer::before {
-      content: ''; position: absolute; top: 0; left: 20%; width: 60%; height: 1px;
-      background: linear-gradient(90deg, transparent, var(--neon-purple), transparent);
-    }
-    footer p { color: var(--text-dim); font-size: 0.85em; }
-    footer .version { color: var(--neon-green); font-family: 'Orbitron', monospace; }
-
-    /* Glitch effect */
-    .glitch { position: relative; }
-    .glitch::before, .glitch::after {
-      content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0;
-    }
-    .glitch:hover::before { color: var(--neon-cyan); animation: glitch-top 0.3s ease; clip-path: inset(0 0 60% 0); }
-    .glitch:hover::after { color: var(--neon-purple); animation: glitch-bottom 0.3s ease; clip-path: inset(60% 0 0 0); }
-    @keyframes glitch-top { 0% { transform: translate(0); opacity: 0; } 50% { transform: translate(-2px, -2px); opacity: 0.8; } 100% { transform: translate(0); opacity: 0; } }
-    @keyframes glitch-bottom { 0% { transform: translate(0); opacity: 0; } 50% { transform: translate(2px, 2px); opacity: 0.8; } 100% { transform: translate(0); opacity: 0; } }
+    .status-bar .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--neon-green); box-shadow: 0 0 10px var(--neon-green); }
+    footer { text-align: center; padding: 30px 20px; color: var(--text-dim); font-size: 0.85em; }
+    .yt-api-status { text-align: center; padding: 10px; margin-top: 8px; font-size: 0.8em; color: var(--text-dim); }
 
     @media (max-width: 768px) {
-      .container { padding: 12px; }
       .hero h1 { font-size: 1.8em; }
       .avatar { width: 120px; height: 120px; }
-      .stats-bar { gap: 20px; padding: 18px 15px; }
       .stat-item:not(:last-child)::after { display: none; }
       .videos-grid { grid-template-columns: 1fr; }
-      .link-card { padding: 14px 18px; }
     }
-    @media (min-width: 769px) and (max-width: 1024px) {
-      .videos-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    .yt-api-status { text-align: center; padding: 10px; margin-top: 8px; font-size: 0.8em; color: var(--text-dim); }
   </style>
 </head>
 <body>
@@ -447,8 +307,6 @@
 <canvas id="matrix-canvas"></canvas>
 
 <div class="container">
-
-  <!-- NAVIGATION -->
   <nav class="nav-bar">
     <a href="#videos"><i class="fas fa-video"></i> فيديوهات</a>
     <a href="#social"><i class="fas fa-globe"></i> سوشل ميديا</a>
@@ -456,17 +314,15 @@
     <a href="dino.html"><i class="fas fa-dragon"></i> لعبة الديناصور</a>
   </nav>
 
-  <!-- HERO -->
   <section class="hero">
     <div class="avatar">
       <img src="profile.jpg" onerror="this.src='https://ui-avatars.com/api/?name=Ayoub+Makkawi&background=0f0f1a&color=00f0ff&size=200'" alt="أيوب مكاوي">
     </div>
-    <h1><span class="glitch" data-text="أيوب مكاوي">أيوب مكاوي</span></h1>
+    <h1>أيوب مكاوي</h1>
     <div class="subtitle">Ayoub Makkawi</div>
-    <p class="tagline"><span>17</span> سنة • صانع محتوى جديد • <span>تصاميم & ألعاب</span></p>
+    <p class="tagline"><span id="dynamic-age">18</span> سنة • صانع محتوى • <span>تصاميم & ألعاب</span></p>
   </section>
 
-  <!-- STATS BAR -->
   <div class="stats-bar">
     <div class="stat-item">
       <span class="stat-number loading" id="subscriber-count"></span>
@@ -486,7 +342,6 @@
     </div>
   </div>
 
-  <!-- YOUTUBE VIDEOS -->
   <div id="videos" class="section-header">
     <div class="accent-line"></div>
     <h2><span class="icon">▶</span> أحدث الفيديوهات</h2>
@@ -496,9 +351,8 @@
     <div class="video-card"><div class="video-thumb"><div class="loading-placeholder"><i class="fas fa-spinner fa-spin"></i>  جاري التحميل...</div></div></div>
     <div class="video-card"><div class="video-thumb"><div class="loading-placeholder"><i class="fas fa-spinner fa-spin"></i>  جاري التحميل...</div></div></div>
   </div>
-  <div class="yt-api-status"><span id="api-status-text"><i class="fas fa-spinner fa-spin"></i> جاري الاتصال بـ YouTube...</span></div>
+  <div class="yt-api-status"><span id="api-status-text"><i class="fas fa-spinner fa-spin"></i> جاري جلب الفيديوهات...</span></div>
 
-  <!-- SOCIAL LINKS -->
   <div id="social" class="section-header">
     <div class="accent-line"></div>
     <h2><span class="icon">🌐</span> السوشل ميديا</h2>
@@ -541,12 +395,11 @@
     </a>
   </div>
 
-  <!-- GAMING & COMMUNITY -->
   <div id="gaming" class="section-header">
     <div class="accent-line"></div>
     <h2><span class="icon">🎮</span> ألعاب & مجتمع</h2>
   </div>
-  <div class="links-grid" id="games-links">
+  <div class="links-grid">
     <a href="https://ayoubmakkawi.itch.io/" target="_blank" rel="noopener" class="link-card card-itchio">
       <div class="icon-wrap"><i class="fab fa-itch-io"></i></div>
       <div class="info">
@@ -556,7 +409,7 @@
       <div class="arrow"><i class="fas fa-arrow-left"></i></div>
     </a>
 
-    <a href="https://discord.gg/UQPMt5p7D" target="_blank" rel="noopener" class="link-card card-discord">
+    <a href="https://discord.gg/wa82qhaBW" target="_blank" rel="noopener" class="link-card card-discord">
       <div class="icon-wrap"><i class="fab fa-discord"></i></div>
       <div class="info">
         <div class="title">ديسكورد <span class="badge" style="border-color:#5865f2;color:#5865f2">سيرفر</span></div>
@@ -575,140 +428,166 @@
     </a>
   </div>
 
-  <!-- STATUS BAR -->
   <div class="status-bar">
-    <span class="dot online"></span>
+    <span class="dot"></span>
     <span>حالة الموقع: <strong style="color:var(--neon-green)">نشط على GitHub</strong></span>
-    <span style="opacity:0.5">|</span>
-    <i class="fas fa-sync-alt" style="font-size:0.8em;opacity:0.5"></i>
-    <span>يتم التحديث تلقائياً</span>
   </div>
 
-  <!-- FOOTER -->
   <footer>
-    <p>
-      <span class="version">v2.0</span>  // 
-      <i class="fas fa-crown" style="color:var(--neon-cyan);font-size:0.8em"></i>
-      أيوب مكاوي © 2026  // 
-      <span class="version">صنع بـ</span> <i class="fas fa-heart" style="color:var(--neon-pink);font-size:0.8em"></i>
-    </p>
+    <p>أيوب مكاوي © <span id="yr"></span></p>
   </footer>
-
 </div>
 
 <script>
 const CONFIG = {
-  YT_API_KEY: 'AIzaSyDjnMDbZaxMxKTh0VwuEcs8wu5mtolzm64',
+  YT_API_KEYS: [
+    'AIzaSyDjnMDbZaxMxKTh0VwuEcs8wu5mtolzm64',
+    'AIzaSyA2v_Kh0EneINncOvbDybkqj3hAlv2gP40'
+  ],
   CHANNEL_ID: 'UCgLzs2AllSxws5xK4WARJPQ',
-  DISCORD_INVITE: 'UQPMt5p7D'
+  DISCORD_INVITE: 'wa82qhaBW',
+  BIRTH_YEAR: 2008,
+  BIRTH_MONTH: 11, // شهر 11 (نوفمبر)
+  BIRTH_DAY: 7     // يوم 7
 };
 
-// MATRIX RAIN
+// حساب العمر تلقائياً كل 7/11
+function updateAge() {
+  const now = new Date();
+  let age = now.getFullYear() - CONFIG.BIRTH_YEAR;
+  const month = now.getMonth() + 1;
+  const day = now.getDate();
+  if (month < CONFIG.BIRTH_MONTH || (month === CONFIG.BIRTH_MONTH && day < CONFIG.BIRTH_DAY)) {
+    age--;
+  }
+  document.getElementById('dynamic-age').textContent = age;
+  document.getElementById('yr').textContent = now.getFullYear();
+}
+
+// خلفية الماتريكس
 function initMatrix() {
   const c = document.getElementById('matrix-canvas');
   const ctx = c.getContext('2d');
   c.width = window.innerWidth;
   c.height = window.innerHeight;
-  const chars = 'アイウエオカキクケコサシスセソ0123456789ABCDEF<>/[]{}';
+  const chars = 'アイウエオカキクケコ0123456789ABCDEF<>/[]{}';
   const fontSize = 14;
-  let columns = Math.floor(c.width / fontSize);
-  let drops = Array(columns).fill(1);
-
+  let drops = Array(Math.floor(c.width / fontSize)).fill(1);
   setInterval(() => {
     ctx.fillStyle = 'rgba(10, 10, 15, 0.05)';
     ctx.fillRect(0, 0, c.width, c.height);
     ctx.font = fontSize + 'px monospace';
     for (let i = 0; i < drops.length; i++) {
-      const char = chars[Math.floor(Math.random() * chars.length)];
       ctx.fillStyle = Math.random() > 0.98 ? '#00ff41' : '#00f0ff';
       ctx.globalAlpha = 0.35;
-      ctx.fillText(char, i * fontSize, drops[i] * fontSize);
+      ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * fontSize, drops[i] * fontSize);
       ctx.globalAlpha = 1;
       if (drops[i] * fontSize > c.height && Math.random() > 0.975) drops[i] = 0;
       drops[i]++;
     }
   }, 50);
-
-  window.addEventListener('resize', () => {
-    c.width = window.innerWidth;
-    c.height = window.innerHeight;
-    columns = Math.floor(c.width / fontSize);
-    drops = Array(columns).fill(1);
-  });
 }
 
-// FETCH DISCORD MEMBERS
+// جلب أعضاء الديسكورد
 async function fetchDiscordStats() {
+  const el = document.getElementById('discord-count');
   try {
     const res = await fetch(`https://discord.com/api/v10/invites/${CONFIG.DISCORD_INVITE}?with_counts=true`);
     const data = await res.json();
-    const el = document.getElementById('discord-count');
     el.textContent = formatNumber(data.approximate_member_count || 0);
-    el.classList.remove('loading');
   } catch (e) {
-    document.getElementById('discord-count').textContent = '—';
-    document.getElementById('discord-count').classList.remove('loading');
+    el.textContent = '—';
+  }
+  el.classList.remove('loading');
+}
+
+// جلب إحصائيات وفيديوهات اليوتيوب مع نظام احتياطي
+async function fetchYouTubeStats() {
+  const statusEl = document.getElementById('api-status-text');
+  let success = false;
+
+  for (const key of CONFIG.YT_API_KEYS) {
+    try {
+      const statsRes = await fetch(`https://www.googleapis.com/youtube/v3/channels?part=statistics,contentDetails&id=${CONFIG.CHANNEL_ID}&key=${key}`);
+      const statsData = await statsRes.json();
+      if (!statsData.items?.length) continue;
+
+      const item = statsData.items[0];
+      const stats = item.statistics;
+      const uploadsId = item.contentDetails.relatedPlaylists.uploads;
+
+      setStat('subscriber-count', stats.subscriberCount);
+      setStat('view-count', stats.viewCount);
+      setStat('video-count', stats.videoCount);
+
+      const plRes = await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=6&playlistId=${uploadsId}&key=${key}`);
+      const plData = await plRes.json();
+      if (plData.items?.length) {
+        const videoIds = plData.items.map(v => v.snippet.resourceId.videoId).join(',');
+        const vStatsRes = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=statistics,snippet&id=${videoIds}&key=${key}`);
+        const vStatsData = await vStatsRes.json();
+        renderVideos(vStatsData.items.map(v => ({
+          id: v.id,
+          title: v.snippet.title,
+          thumb: v.snippet.thumbnails.high?.url || v.snippet.thumbnails.medium?.url,
+          views: v.statistics?.viewCount,
+          date: v.snippet.publishedAt
+        })));
+      }
+      statusEl.innerHTML = '<i class="fas fa-check-circle" style="color:var(--neon-green)"></i> متصل ومحدّث تلقائياً من YouTube';
+      success = true;
+      break;
+    } catch (e) {}
+  }
+
+  // نظام احتياطي عبر RSS في حال تعطل مفاتيح API
+  if (!success) {
+    try {
+      const rssUrl = encodeURIComponent(`https://www.youtube.com/feeds/videos.xml?channel_id=${CONFIG.CHANNEL_ID}`);
+      const rssRes = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`);
+      const rssData = await rssRes.json();
+      if (rssData.items?.length) {
+        renderVideos(rssData.items.slice(0, 6).map(v => {
+          const vidId = v.link.split('v=')[1];
+          return {
+            id: vidId,
+            title: v.title,
+            thumb: `https://i.ytimg.com/vi/${vidId}/hqdefault.jpg`,
+            views: null,
+            date: v.pubDate
+          };
+        }));
+        statusEl.innerHTML = '<i class="fas fa-check-circle" style="color:var(--neon-green)"></i> تم جلب أحدث الفيديوهات تلقائياً';
+      }
+    } catch (e) {
+      statusEl.innerHTML = '<i class="fas fa-exclamation-triangle" style="color:#ff0040"></i> تعذر الاتصال بيوتيوب حالياً';
+    }
+    ['subscriber-count', 'view-count', 'video-count'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el.classList.contains('loading')) { el.textContent = '—'; el.classList.remove('loading'); }
+    });
   }
 }
 
-// FETCH YOUTUBE STATS & VIDEOS
-async function fetchYouTubeStats() {
-  const statusEl = document.getElementById('api-status-text');
-  try {
-    const statsRes = await fetch(`https://www.googleapis.com/youtube/v3/channels?part=statistics,contentDetails&id=${CONFIG.CHANNEL_ID}&key=${CONFIG.YT_API_KEY}`);
-    const statsData = await statsRes.json();
-    if (!statsData.items?.length) throw new Error('تعذر جلب بيانات القناة');
-
-    const item = statsData.items[0];
-    const stats = item.statistics;
-    const uploadsId = item.contentDetails.relatedPlaylists.uploads;
-
-    ['subscriber-count', 'view-count', 'video-count'].forEach((id, idx) => {
-      const vals = [stats.subscriberCount, stats.viewCount, stats.videoCount];
-      const el = document.getElementById(id);
-      el.textContent = formatNumber(parseInt(vals[idx] || 0));
-      el.classList.remove('loading');
-    });
-
-    // Fetch latest 6 videos using uploads playlist (saves API quota!)
-    const plRes = await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=6&playlistId=${uploadsId}&key=${CONFIG.YT_API_KEY}`);
-    const plData = await plRes.json();
-
-    if (plData.items?.length) {
-      const videoIds = plData.items.map(v => v.snippet.resourceId.videoId).join(',');
-      const vStatsRes = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=statistics,snippet&id=${videoIds}&key=${CONFIG.YT_API_KEY}`);
-      const vStatsData = await vStatsRes.json();
-      renderVideos(vStatsData.items || []);
-    }
-
-    statusEl.innerHTML = '<i class="fas fa-check-circle" style="color:var(--neon-green)"></i> متصل ومحدّث تلقائياً من YouTube';
-  } catch (err) {
-    statusEl.innerHTML = `<i class="fas fa-exclamation-triangle" style="color:#ff0040"></i> ${err.message}`;
-  }
+function setStat(id, val) {
+  const el = document.getElementById(id);
+  el.textContent = formatNumber(parseInt(val || 0));
+  el.classList.remove('loading');
 }
 
 function renderVideos(videos) {
-  const container = document.getElementById('videos-container');
-  container.innerHTML = videos.map(video => {
-    const vid = video.id;
-    const snippet = video.snippet;
-    const views = parseInt(video.statistics?.viewCount || 0);
-    const thumb = snippet.thumbnails.maxres?.url || snippet.thumbnails.high?.url || snippet.thumbnails.medium?.url;
-    const title = escapeHtml(snippet.title);
-    const published = new Date(snippet.publishedAt).toLocaleDateString('ar-JO', { year: 'numeric', month: 'short', day: 'numeric' });
-
+  document.getElementById('videos-container').innerHTML = videos.map(v => {
+    const published = new Date(v.date).toLocaleDateString('ar-JO', { year: 'numeric', month: 'short', day: 'numeric' });
+    const viewsHtml = v.views ? `<i class="fas fa-eye"></i> ${formatNumber(parseInt(v.views))}  ` : '';
     return `
-      <a href="https://youtube.com/watch?v=${vid}" target="_blank" rel="noopener" class="video-card">
+      <a href="https://youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" class="video-card">
         <div class="video-thumb">
-          <img src="${thumb}" alt="${title}" loading="lazy">
+          <img src="${v.thumb}" alt="" loading="lazy">
           <div class="play-overlay"><i class="fab fa-youtube"></i></div>
         </div>
         <div class="video-info">
-          <div class="video-title">${title}</div>
-          <div class="video-stats">
-            <i class="fas fa-eye"></i> ${formatNumber(views)}  
-            <i class="fas fa-calendar"></i> ${published}
-          </div>
+          <div class="video-title">${escapeHtml(v.title)}</div>
+          <div class="video-stats">${viewsHtml}<i class="fas fa-calendar"></i> ${published}</div>
         </div>
       </a>`;
   }).join('');
@@ -728,6 +607,7 @@ function escapeHtml(text) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  updateAge();
   initMatrix();
   fetchYouTubeStats();
   fetchDiscordStats();
