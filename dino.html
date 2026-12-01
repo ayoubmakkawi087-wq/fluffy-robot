@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لعبة الديناصور - أيوب مكاوي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0a0a0f;
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+      user-select: none;
+    }
+    .top-bar {
+      width: 90%;
+      max-width: 700px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    .back-btn {
+      color: #00f0ff;
+      text-decoration: none;
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      padding: 6px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+    .back-btn:hover { background: rgba(0, 240, 255, 0.1); }
+    .score-box {
+      font-family: 'Orbitron', monospace;
+      color: #00ff41;
+      font-size: 1.2rem;
+      text-shadow: 0 0 10px rgba(0, 255, 65, 0.4);
+    }
+    canvas {
+      background: #0f0f1a;
+      border: 2px solid #00f0ff;
+      border-radius: 12px;
+      box-shadow: 0 0 25px rgba(0, 240, 255, 0.2);
+      max-width: 95vw;
+    }
+    .hint {
+      margin-top: 14px;
+      color: #6b6b80;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <a href="index.html" class="back-btn">→ العودة للموقع</a>
+    <div class="score-box">SCORE: <span id="score">0</span></div>
+  </div>
+  <canvas id="game" width="700" height="240"></canvas>
+  <div class="hint">اضغط <b>Space</b> أو <b>المس الشاشة</b> للقفز</div>
+
+  <script>
+    const canvas = document.getElementById("game");
+    const ctx = canvas.getContext("2d");
+    const scoreEl = document.getElementById("score");
+
+    let dino = { x: 60, y: 170, w: 34, h: 40, dy: 0, jump: -12, gravity: 0.65, grounded: true };
+    let obstacles = [];
+    let score = 0;
+    let speed = 5.5;
+    let gameOver = false;
+    let frame = 0;
+
+    function jump() {
+      if (gameOver) {
+        dino.y = 170; dino.dy = 0; dino.grounded = true;
+        obstacles = []; score = 0; speed = 5.5; gameOver = false;
+        loop();
+        return;
+      }
+      if (dino.grounded) {
+        dino.dy = dino.jump;
+        dino.grounded = false;
+      }
+    }
+
+    document.addEventListener("keydown", e => { if (e.code === "Space" || e.code === "ArrowUp") jump(); });
+    canvas.addEventListener("pointerdown", jump);
+
+    function loop() {
+      if (gameOver) {
+        ctx.fillStyle = "rgba(10,10,15,0.75)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#ff0080";
+        ctx.font = "bold 28px Cairo";
+        ctx.textAlign = "center";
+        ctx.fillText("انتهت اللعبة! اضغط للإعادة", canvas.width / 2, canvas.height / 2);
+        return;
+      }
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // الأرض
+      ctx.strokeStyle = "#00f0ff";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, 210);
+      ctx.lineTo(canvas.width, 210);
+      ctx.stroke();
+
+      // حركة الديناصور
+      dino.dy += dino.gravity;
+      dino.y += dino.dy;
+      if (dino.y >= 170) { dino.y = 170; dino.dy = 0; dino.grounded = true; }
+
+      ctx.fillStyle = "#00ff41";
+      ctx.shadowColor = "#00ff41";
+      ctx.shadowBlur = 12;
+      ctx.fillRect(dino.x, dino.y, dino.w, dino.h);
+      ctx.shadowBlur = 0;
+
+      // توليد العوائق
+      frame++;
+      if (frame % Math.max(45, Math.floor(95 - speed * 3)) === 0) {
+        const h = 28 + Math.random() * 22;
+        obstacles.push({ x: canvas.width, y: 210 - h, w: 20, h });
+      }
+
+      // تحديث ورسم العوائق
+      ctx.fillStyle = "#ff0080";
+      for (let i = obstacles.length - 1; i >= 0; i--) {
+        let o = obstacles[i];
+        o.x -= speed;
+        ctx.fillRect(o.x, o.y, o.w, o.h);
+
+        // التصادم
+        if (dino.x < o.x + o.w && dino.x + dino.w > o.x && dino.y < o.y + o.h && dino.y + dino.h > o.y) {
+          gameOver = true;
+        }
+        if (o.x + o.w < 0) obstacles.splice(i, 1);
+      }
+
+      score++;
+      if (score % 10 === 0) scoreEl.textContent = Math.floor(score / 10);
+      if (score % 500 === 0) speed += 0.4;
+
+      requestAnimationFrame(loop);
+    }
+    loop();
+  </script>
+</body>
+</html>
